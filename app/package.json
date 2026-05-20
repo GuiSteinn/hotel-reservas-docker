@@ -1,0 +1,13 @@
+{
+  "name": "hotel-reservas",
+  "version": "1.0.0",
+  "description": "Sistema de reservas para um hotel com Node.js, PostgreSQL, Docker e Docker Compose.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3",
+    "pg": "^8.11.5"
+  }
+}

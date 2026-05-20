@@ -1,0 +1,8 @@
+.git
+.env
+evidencias
+terraform
+README.md
+node_modules
+app/node_modules
+npm-debug.log*

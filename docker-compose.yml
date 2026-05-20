@@ -1,0 +1,47 @@
+services:
+  app:
+    build: .
+    image: ${DOCKERHUB_USERNAME:-guilhermesteinn}/hotel-reservas:latest
+    container_name: hotel_reservas_app
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:3000"
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-hotel}
+      DB_USER: ${POSTGRES_USER:-hotel}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-hotel123}
+    networks:
+      - hotel_network
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: hotel_reservas_db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hotel}
+      POSTGRES_USER: ${POSTGRES_USER:-hotel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hotel123}
+    ports:
+      - "5432:5432"
+    volumes:
+      - hotel_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hotel} -d ${POSTGRES_DB:-hotel}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hotel_network
+    restart: unless-stopped
+
+networks:
+  hotel_network:
+    driver: bridge
+
+volumes:
+  hotel_postgres_data:
